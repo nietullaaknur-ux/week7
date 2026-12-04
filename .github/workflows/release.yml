@@ -1,0 +1,46 @@
+name: Week7 Release
+
+on: [push, workflow_dispatch]
+
+permissions:
+  contents: read
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install test dependencies
+        run: python -m pip install requests beautifulsoup4
+
+      - name: Publish
+        run: dotnet publish -c Release -o ./publish
+
+      - name: Test published application
+        run: |
+          mkdir -p artifacts
+          git rev-parse HEAD > artifacts/commit.txt
+          python scripts/release_test.py
+
+      - name: Save test results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: Week7-test-evidence
+          path: artifacts/
+
+      - name: Save Release build
+        uses: actions/upload-artifact@v4
+        with:
+          name: Week7-publish
+          path: publish/
