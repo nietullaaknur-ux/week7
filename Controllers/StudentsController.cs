@@ -3,7 +3,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Week5.Data;
 using Week5.Models;
-using SixLabors.ImageSharp;
+using SkiaSharp;
 namespace Week5.Controllers;
 [Authorize]
 public class StudentsController(AppDbContext db, IWebHostEnvironment env, IConfiguration config, ILogger<StudentsController> logger) : Controller {
@@ -29,18 +29,34 @@ public class StudentsController(AppDbContext db, IWebHostEnvironment env, IConfi
    else if(ext is not (".jpg" or ".jpeg" or ".png") || file.ContentType!=(ext==".png"?"image/png":"image/jpeg")) ModelState.AddModelError("file","Разрешены только JPEG и PNG.");
    else {
     try {
-     using var stream=file.OpenReadStream();
-     var format=await Image.DetectFormatAsync(stream); stream.Position=0;
-     if(format.Name!=(ext==".png"?"PNG":"JPEG")) throw new InvalidDataException();
-     var info=await Image.IdentifyAsync(stream); stream.Position=0;
-     if((long)info.Width*info.Height>16000000) throw new InvalidDataException();
-     using var image=await Image.LoadAsync(new SixLabors.ImageSharp.Formats.DecoderOptions { MaxFrames = 1, SkipMetadata = true }, stream);
-     var folder=UploadDirectory; Directory.CreateDirectory(folder);
-     var name=Guid.NewGuid().ToString("N")+(ext==".png"?".png":".jpg");
-     saved=Path.Combine(folder,name);
-     if(ext==".png") await image.SaveAsPngAsync(saved); else await image.SaveAsJpegAsync(saved);
+     using var stream = file.OpenReadStream();
+     using var codec = SKCodec.Create(stream);
+     var format = ext == ".png" ? SKEncodedImageFormat.Png : SKEncodedImageFormat.Jpeg;
+     if (codec is null || codec.EncodedFormat != format)
+         throw new InvalidDataException();
+
+     var width = codec.Info.Width;
+     var height = codec.Info.Height;
+     if (width <= 0 || height <= 0 || (long)width * height > 16_000_000)
+         throw new InvalidDataException();
+
+     var info = new SKImageInfo(width, height, SKColorType.Rgba8888, SKAlphaType.Premul);
+     using var bitmap = new SKBitmap(info);
+     if (codec.GetPixels(info, bitmap.GetPixels()) != SKCodecResult.Success)
+         throw new InvalidDataException();
+
+     using var image = SKImage.FromBitmap(bitmap);
+     using var encoded = image.Encode(format, 90) ?? throw new InvalidDataException();
+     Directory.CreateDirectory(UploadDirectory);
+     var name = Guid.NewGuid().ToString("N") + (ext == ".png" ? ".png" : ".jpg");
+     var path = Path.Combine(UploadDirectory, name);
+     using (var output = new FileStream(path, FileMode.CreateNew, FileAccess.Write))
+     {
+         saved = path;
+         encoded.SaveTo(output);
+     }
      student.ProfileImagePath="uploads/"+name;
-    } catch(Exception ex) when(ex is IOException or UnauthorizedAccessException or UnknownImageFormatException or InvalidImageContentException or InvalidDataException or NotSupportedException) {
+    } catch(Exception ex) when(ex is IOException or UnauthorizedAccessException or InvalidDataException or NotSupportedException) {
      if(saved!=null && System.IO.File.Exists(saved)) System.IO.File.Delete(saved);
      ModelState.AddModelError("file","Не удалось обработать изображение JPEG или PNG.");
     }
