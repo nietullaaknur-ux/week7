@@ -1,0 +1,9 @@
+@model RegisterViewModel
+<h1>Регистрация</h1>
+<form asp-action="Register" method="post"><div asp-validation-summary="All"></div>
+<label asp-for="Email">Email</label><input asp-for="Email"/><span asp-validation-for="Email"></span>
+<label asp-for="FirstName">Имя</label><input asp-for="FirstName"/><span asp-validation-for="FirstName"></span>
+<label asp-for="LastName">Фамилия</label><input asp-for="LastName"/><span asp-validation-for="LastName"></span>
+<label asp-for="Password">Пароль</label><input asp-for="Password"/><span asp-validation-for="Password"></span>
+<label asp-for="ConfirmPassword">Подтверждение пароля</label><input asp-for="ConfirmPassword"/><span asp-validation-for="ConfirmPassword"></span>
+<button type="submit">Регистрация</button></form>

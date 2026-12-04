@@ -1,0 +1,4 @@
+@model Student
+<h1>Профиль студента</h1>
+@if(Model.ProfileImagePath!=null){<img src="@Url.Action("Avatar",new{id=Model.Id})" width="160" alt="Аватар"/>}else{<p>Нет фото</p>}
+<p>@Model.FirstName @Model.LastName</p><p>@Model.Specialty</p><a asp-action="Index">Назад</a>

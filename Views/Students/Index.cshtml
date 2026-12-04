@@ -1,0 +1,9 @@
+@model StudentListViewModel
+<h1>Список студентов</h1>
+<form method="get" asp-action="Index"><input name="searchString" value="@Model.SearchString" placeholder="Имя, фамилия или специальность"/><button>Поиск</button> <a asp-action="Index">Сбросить</a></form>
+@if(User.IsInRole("Admin")){<p><a asp-action="Create">Добавить студента</a></p>}
+@if(Model.Students.Count==0){<p>Студенты не найдены.</p>}
+<table><thead><tr><th>Фото</th><th>Имя</th><th>Фамилия</th><th>Специальность</th><th>Профиль</th></tr></thead><tbody>
+@foreach(var s in Model.Students){<tr><td>@if(s.ProfileImagePath!=null){<img src="@Url.Action("Avatar",new{id=s.Id})" width="48" height="48" alt="Аватар"/>}else{<span>Нет фото</span>}</td><td>@s.FirstName</td><td>@s.LastName</td><td>@s.Specialty</td><td><a asp-action="Details" asp-route-id="@s.Id">Открыть</a>@if(User.IsInRole("Admin")){<a asp-action="Edit" asp-route-id="@s.Id">Изменить</a><form asp-action="Delete" asp-route-id="@s.Id" method="post"><button>Удалить</button></form>}</td></tr>}
+</tbody></table>
+@if(Model.TotalPages>0){<p>Страница @Model.PageNumber из @Model.TotalPages</p><nav>@if(Model.PageNumber>1){<a asp-route-pageNumber="@(Model.PageNumber-1)" asp-route-searchString="@Model.SearchString">Назад</a>}@for(int i=1;i<=Model.TotalPages;i++){<a asp-route-pageNumber="@i" asp-route-searchString="@Model.SearchString">@i</a>}@if(Model.PageNumber<Model.TotalPages){<a asp-route-pageNumber="@(Model.PageNumber+1)" asp-route-searchString="@Model.SearchString">Далее</a>}</nav>}

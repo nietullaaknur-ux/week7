@@ -1,0 +1,9 @@
+ERROR Before fix: profile migration on populated database: UNIQUE constraint failed: Students.Id
+INFO After fix: migration completed; existing student ID 3 preserved; total 3.
+INFO PASS search='' rows=[5, 5, 2]; unique IDs
+INFO PASS search=' Информатика ' rows=[5, 3, 0]; unique IDs
+INFO PASS search='Иванова' rows=[1, 0, 0]; unique IDs
+INFO PASS search='Алия' rows=[1, 0, 0]; unique IDs
+INFO PASS search='zzz999' rows=[0, 0, 0]; unique IDs
+INFO Original rollback: existing ID 3 retained=False
+INFO Fixed rollback: existing ID 3 retained=True

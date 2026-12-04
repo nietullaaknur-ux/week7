@@ -1,0 +1,10 @@
+@model Student
+<h1>Редактировать студента</h1>
+<form asp-action="Edit" asp-route-id="@Model.Id" method="post">
+    <div asp-validation-summary="All"></div>
+    <label asp-for="FirstName">Имя</label><input asp-for="FirstName" />
+    <label asp-for="LastName">Фамилия</label><input asp-for="LastName" />
+    <label asp-for="Specialty">Специальность</label><input asp-for="Specialty" />
+    <button type="submit">Сохранить</button>
+</form>
+<a asp-action="Index">Назад</a>
