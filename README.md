@@ -51,6 +51,23 @@ GitHub Actions → Week7 Release іске қосылғанда осы қадам
 
 Нұсқаулықтар: [IIS](https://learn.microsoft.com/aspnet/core/host-and-deploy/iis/), [EF Core миграциялары](https://learn.microsoft.com/ef/core/managing-schemas/migrations/applying).
 
+## Тексеру дәлелдері
+
+[Күтілетін және нақты нәтижелер](docs/test-results.md)  
+[Қателердің себептері мен түзетуі](docs/fixes.md)  
+[Нақты SQLite журналы](docs/sqlite-checks.txt)  
+[Интерфейс скриншоттары](docs/screenshots/README.md)
+
+Миграция Data/DatabaseSetup.cs ішінде жеке қызметтік команда арқылы орындалады. Қалыпты іске қосу схемаға өзгеріс енгізбейді. Бұрыннан қолданылған миграция идентификаторлары сақталған.
+
 ## Қорғау материалдары
 
 docs ішінде тест есебі, екі миграция қатесінің журналы, 6 слайд және 6 минуттық демонстрация жоспары бар.
+
+
+## Тіркелген нақты HTTP нәтижелері
+
+docs/evidence/tests.csv файлында 15 сценарий PASS болып тіркелген.
+Осы run commit идентификаторы — dead563ea6bc6d99158c5a68cfbec8a268ef9d43.
+docs/evidence/kestrel.log сол орындалудың сервер журналын сақтайды.
+Бұл нәтижелер бастапқы тексерілген нұсқаға қатысты. Миграцияны бөлек файлға шығарған осы түзету жүктелген соң Actions-та жаңа run жасаңыз. Жаңа commit идентификаторы сол run-нан алынады.

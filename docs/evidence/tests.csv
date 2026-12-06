@@ -1,0 +1,16 @@
+﻿ID,Сценарий,Нәтиже,Нақты нәтиже
+T10,Таза ортада Release,PASS,"HTTPS 200, Login, 12 students"
+T01,Тіркелу,PASS,Student role persisted
+T02,Қате пароль,PASS,Login form retained
+T03,Рөлдік шектеу,PASS,Create and Edit returned 403
+T04,Қосу және өзгерту,PASS,Created and persisted edit
+T05,Іздеу,PASS,"1, 1, 5 rows on first pages"
+T06,Бет ауыстыру,PASS,"5 + 3 distinct rows, filter retained"
+T07,PNG жүктеу,PASS,"GUID name, image/png response"
+T08,Қате кеңейтім,PASS,"Form error, count unchanged"
+T09,Production қатесі,PASS,"HTTP 500, request ID, exception logged"
+T11,Міндетті өріс,PASS,Count unchanged
+T12,Үлкен файл,PASS,"Form error, count unchanged"
+T13,Бос нәтиже,PASS,Empty list message
+T14,Жазба мен аватарды өшіру,PASS,Row and file removed
+T15,Қате мазмұн,PASS,"Form error, count unchanged"
